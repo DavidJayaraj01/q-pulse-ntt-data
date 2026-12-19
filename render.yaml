@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: q-pulse-platform
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: QPULSE_ENV
+        value: production
+      - key: QPULSE_DB_PATH
+        value: /tmp/qpulse/qpulse.db
+      - key: QPULSE_STATIC_DIR
+        value: /app/static
